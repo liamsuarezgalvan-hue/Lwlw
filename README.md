@@ -5,12 +5,6 @@
 - `styles.css`: diseño adaptable a móvil y computadora.
 - `game.js`: juego 2D, controles y multijugador.
 
-## Publicar en GitHub Pages
-1. Sube los tres archivos a la raíz del repositorio (los tres al mismo nivel).
-2. En GitHub abre Settings → Pages.
-3. Selecciona Deploy from a branch, la rama principal y `/ (root)`.
-4. Guarda y abre la URL de Pages.
-
 ## Cómo jugar
 1. Elige Un jugador o Multijugador.
 2. En multijugador, el anfitrión pulsa Crear partida y comparte el código.
