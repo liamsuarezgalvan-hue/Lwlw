@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11172a">
+<title>LAVA JUMP — Multijugador</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<header><h1>🌋 LAVA JUMP</h1><p>¡Salta sobre las plataformas y llega a la meta!</p></header>
+<main>
+<section class="panel" id="modePanel">
+ <h2>¿Cómo quieres jugar?</h2>
+ <div class="modegrid">
+  <button id="soloBtn">🧍 Un jugador</button>
+  <button id="multiBtn" class="secondary">👥 Multijugador</button>
+ </div>
+ <p class="hint">El modo de un jugador funciona sin Internet después de cargar el juego. Multijugador necesita Internet, pero está optimizado para enviar pocos datos.</p>
+</section>
+<section class="panel" id="lobby" hidden>
+ <h2>Partida multijugador</h2>
+ <div class="actions">
+  <button id="createBtn">Crear partida</button>
+  <input id="joinCode" placeholder="CÓDIGO DE PARTIDA" maxlength="24" autocomplete="off">
+  <button id="joinBtn" class="secondary">Unirse</button>
+ </div>
+ <div id="roomInfo" hidden>Comparte este código:<strong id="roomCode"></strong></div>
+ <p id="status" role="status">Crea una partida o introduce el código que te dieron.</p>
+ <button id="backBtn" class="secondary">Volver</button>
+ <p class="hint">El anfitrión debe mantener la página abierta. No hace falta instalar aplicaciones.</p>
+</section>
+<section class="panel" id="gamePanel" hidden>
+ <div class="hud"><span id="role">Jugador</span><span id="count">Jugadores: 1</span><span id="level">Nivel 1</span></div>
+ <canvas id="game" width="960" height="540" aria-label="Juego Lava Jump"></canvas>
+ <div id="notice" class="notice" hidden></div>
+ <div class="controls">
+  <button id="left" class="secondary" aria-label="Mover a la izquierda">◀</button>
+  <button id="jump">SALTAR ⤒</button>
+  <button id="right" class="secondary" aria-label="Mover a la derecha">▶</button>
+ </div>
+ <p class="hint">Móvil: botones. Computadora: A/D o flechas y espacio. Si caes, pulsa volver al principio.</p>
+ <button id="leave" class="secondary">Salir al menú</button>
+</section>
+</main>
+<footer>Prototipo · Conexión directa entre jugadores mediante WebRTC</footer>
+<script src="game.js"></script>
+</body>
+</html>
